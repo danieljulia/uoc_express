@@ -1,12 +1,12 @@
-Este ejemplo es un servidor web muy sencillo escrito en node.js.
+# Este ejemplo es un servidor web muy sencillo escrito en node.js.
 
-Para crearlo se ha ejecutado:
+- Para crearlo se ha ejecutado:
 
 npm init 
 npm install express
 y se ha creado el fichero index.js
 
-Para ejecutarlo:
+- Para ejecutarlo:
 
 node index.js
 
