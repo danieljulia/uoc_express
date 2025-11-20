@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movies App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 8px;
+      width: 70%;
+    }
+
+    button {
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Movies</h1>
+
+    <div>
+      <input 
+        type="text" 
+        v-model="newMovieName" 
+        @keyup.enter="addMovie"
+        placeholder="Movie name"
+      >
+      <button @click="addMovie">Add</button>
+    </div>
+
+    <ul>
+      <li v-for="(movie, index) in movies" :key="index">
+        {{ movie.name }}
+        <button @click="deleteMovie(index)">Delete</button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Vue.js 3 from CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          movies: [],
+          newMovieName: '',
+          API_URL: 'http://localhost:3000/api/movies'
+        }
+      },
+      methods: {
+        async fetchMovies() {
+          const response = await fetch(this.API_URL);
+          this.movies = await response.json();
+        },
+
+        async addMovie() {
+          if (!this.newMovieName.trim()) return;
+
+          const response = await fetch(this.API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: this.newMovieName })
+          });
+
+          const movie = await response.json();
+          this.movies.push(movie);
+          this.newMovieName = '';
+        },
+
+        async deleteMovie(index) {
+          await fetch(`${this.API_URL}/${index}`, { method: 'DELETE' });
+          this.movies.splice(index, 1);
+        }
+      },
+
+      mounted() {
+        this.fetchMovies();
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

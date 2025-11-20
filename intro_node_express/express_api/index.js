@@ -5,6 +5,14 @@ const PORT = 3000;
 // Middleware para parsear JSON
 app.use(express.json());
 
+// Middleware para habilitar CORS (permitir peticiones desde el frontend)
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+  res.header('Access-Control-Allow-Headers', 'Content-Type');
+  next();
+});
+
 // Endpoints (Rutas) CRUD
 // se almacenan en un array en la memoria del servidor
 const movies = [];
