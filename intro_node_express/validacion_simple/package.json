@@ -1,0 +1,14 @@
+{
+  "name": "validacion_simple",
+  "version": "1.0.0",
+  "description": "Ejemplo de validación con validator.js",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "validator": "^13.11.0"
+  }
+}
