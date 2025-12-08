@@ -1,0 +1,18 @@
+import { Router } from "express";
+import {
+  getMovies,
+  createMovie,
+  getMovieById,
+  updateMovie,
+  deleteMovie
+} from "../controllers/MovieController.js";
+
+const router = Router();
+
+router.get("/", getMovies);
+router.post("/", createMovie);
+router.get("/:id", getMovieById);
+router.put("/:id", updateMovie);
+router.delete("/:id", deleteMovie);
+
+export default router;

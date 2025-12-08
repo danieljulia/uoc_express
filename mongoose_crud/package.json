@@ -1,5 +1,5 @@
 {
-  "name": "login",
+  "name": "mongoose_crud",
   "version": "1.0.0",
   "description": "",
   "license": "ISC",
@@ -11,8 +11,8 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "bcrypt": "^6.0.0",
-    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
     "mongoose": "^9.0.0"
   }
 }

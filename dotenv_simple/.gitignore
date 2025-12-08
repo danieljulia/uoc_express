@@ -1,0 +1,2 @@
+# me aseguro que no se suba el archivo .env
+.env

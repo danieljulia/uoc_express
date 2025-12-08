@@ -1,0 +1,15 @@
+{
+  "name": "dotenv_simple",
+  "version": "1.0.0",
+  "description": "Ejemplo de uso del archivo .env para guardar variables de entorno Recordar instalar dotenv con npm install dotenv .env deberia estar siempre en el .gitignore",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "mongoose": "^9.0.0"
+  }
+}

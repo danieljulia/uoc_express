@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Frontend - Vue.js</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #4a5568;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #4a5568;
+        }
+
+        .tab.active {
+            color: #4a5568;
+            border-bottom-color: #4a5568;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4a5568;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #4a5568;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2d3748;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #666;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .token-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .response-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .response-box h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .response-box pre {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .user-info-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .user-info-item strong {
+            display: block;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+
+        .protected-routes {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .route-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .route-card h4 {
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        .route-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <div class="header">
+                <h1>JWT Authentication</h1>
+                <p>Frontend de prueba para el sistema de login con Vue.js</p>
+            </div>
+
+            <div class="content">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab" :class="{active: activeTab === 'register'}" @click="activeTab = 'register'">
+                        Registro
+                    </button>
+                    <button class="tab" :class="{active: activeTab === 'login'}" @click="activeTab = 'login'">
+                        Login
+                    </button>
+                    <button class="tab" :class="{active: activeTab === 'protected'}" @click="activeTab = 'protected'" :disabled="!token">
+                        Rutas Protegidas
+                    </button>
+                </div>
+
+                <!-- Alerts -->
+                <div v-if="message" :class="['alert', messageType === 'success' ? 'alert-success' : messageType === 'error' ? 'alert-error' : 'alert-info']">
+                    {{ message }}
+                </div>
+
+                <!-- Register Tab -->
+                <div v-show="activeTab === 'register'" class="form-section">
+                    <h2>Crear Nueva Cuenta</h2>
+                    <form @submit.prevent="register">
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" v-model="registerForm.email" required placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña:</label>
+                            <input type="password" v-model="registerForm.password" required placeholder="Mínimo 6 caracteres">
+                        </div>
+                        <div class="form-group">
+                            <label>Rol:</label>
+                            <select v-model="registerForm.role">
+                                <option value="user">Usuario Normal</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrar Usuario</button>
+                        <button type="button" class="btn btn-secondary" @click="clearForm('register')">Limpiar</button>
+                    </form>
+
+                    <div v-if="registerResponse" class="response-box">
+                        <h3>Respuesta del Servidor:</h3>
+                        <pre>{{ JSON.stringify(registerResponse, null, 2) }}</pre>
+                    </div>
+                </div>
+
+                <!-- Login Tab -->
+                <div v-show="activeTab === 'login'" class="form-section">
+                    <h2>Iniciar Sesión</h2>
+                    <form @submit.prevent="login">
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" v-model="loginForm.email" required placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña:</label>
+                            <input type="password" v-model="loginForm.password" required placeholder="Tu contraseña">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                        <button type="button" class="btn btn-secondary" @click="clearForm('login')">Limpiar</button>
+                    </form>
+
+                    <div v-if="token" class="token-display">
+                        <strong>Token JWT:</strong><br>
+                        {{ token }}
+                    </div>
+
+                    <div v-if="user" class="user-info">
+                        <div class="user-info-item">
+                            <strong>ID:</strong>
+                            {{ user.id }}
+                        </div>
+                        <div class="user-info-item">
+                            <strong>Email:</strong>
+                            {{ user.email }}
+                        </div>
+                        <div class="user-info-item">
+                            <strong>Rol:</strong>
+                            {{ user.role }}
+                        </div>
+                    </div>
+
+                    <div v-if="loginResponse" class="response-box">
+                        <h3>Respuesta del Servidor:</h3>
+                        <pre>{{ JSON.stringify(loginResponse, null, 2) }}</pre>
+                    </div>
+                </div>
+
+                <!-- Protected Routes Tab -->
+                <div v-show="activeTab === 'protected'" class="form-section">
+                    <h2>Rutas Protegidas</h2>
+                    
+                    <div v-if="!token" class="alert alert-info">
+                        Debes iniciar sesión primero para acceder a estas rutas.
+                    </div>
+
+                    <div v-else class="protected-routes">
+                        <div class="route-card">
+                            <h4>GET /api/v1/users/profile</h4>
+                            <p>Ruta protegida que requiere autenticación. Devuelve la información del usuario actual.</p>
+                            <button class="btn btn-primary" @click="getProfile">Obtener Perfil</button>
+                        </div>
+
+                        <div class="route-card">
+                            <h4>GET /api/v1/users/admin</h4>
+                            <p>Ruta protegida que requiere rol de administrador.</p>
+                            <button class="btn btn-primary" @click="getAdminRoute">Acceder como Admin</button>
+                        </div>
+
+                        <div class="route-card">
+                            <button class="btn btn-secondary" @click="logout">Cerrar Sesión</button>
+                        </div>
+                    </div>
+
+                    <div v-if="protectedResponse" class="response-box">
+                        <h3>Respuesta del Servidor:</h3>
+                        <pre>{{ JSON.stringify(protectedResponse, null, 2) }}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    activeTab: 'register',
+                    message: '',
+                    messageType: '',
+                    token: localStorage.getItem('token') || '',
+                    user: JSON.parse(localStorage.getItem('user') || 'null'),
+                    registerForm: {
+                        email: '',
+                        password: '',
+                        role: 'user'
+                    },
+                    loginForm: {
+                        email: '',
+                        password: ''
+                    },
+                    registerResponse: null,
+                    loginResponse: null,
+                    protectedResponse: null,
+                    apiUrl: 'http://localhost:3000/api/v1'
+                }
+            },
+            methods: {
+                async register() {
+                    try {
+                        const response = await fetch(`${this.apiUrl}/auth/register`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(this.registerForm)
+                        });
+
+                        const data = await response.json();
+                        this.registerResponse = data;
+
+                        if (response.ok) {
+                            this.showMessage('Usuario registrado correctamente. Ahora puedes iniciar sesión.', 'success');
+                            this.clearForm('register');
+                            setTimeout(() => {
+                                this.activeTab = 'login';
+                                this.loginForm.email = this.registerForm.email;
+                            }, 1500);
+                        } else {
+                            this.showMessage(data.message || 'Error al registrar usuario', 'error');
+                        }
+                    } catch (error) {
+                        this.showMessage('Error de conexión con el servidor', 'error');
+                        console.error('Error:', error);
+                    }
+                },
+
+                async login() {
+                    try {
+                        const response = await fetch(`${this.apiUrl}/auth/login`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(this.loginForm)
+                        });
+
+                        const data = await response.json();
+                        this.loginResponse = data;
+
+                        if (response.ok) {
+                            this.token = data.token;
+                            this.user = data.user;
+                            localStorage.setItem('token', data.token);
+                            localStorage.setItem('user', JSON.stringify(data.user));
+                            this.showMessage('Login exitoso!', 'success');
+                            this.clearForm('login');
+                        } else {
+                            this.showMessage(data.message || 'Error al iniciar sesión', 'error');
+                        }
+                    } catch (error) {
+                        this.showMessage('Error de conexión con el servidor', 'error');
+                        console.error('Error:', error);
+                    }
+                },
+
+                async getProfile() {
+                    try {
+                        const response = await fetch(`${this.apiUrl}/users/profile`, {
+                            headers: {
+                                'Authorization': `Bearer ${this.token}`
+                            }
+                        });
+
+                        const data = await response.json();
+                        this.protectedResponse = data;
+
+                        if (response.ok) {
+                            this.showMessage('Perfil obtenido correctamente', 'success');
+                        } else {
+                            this.showMessage(data.error || 'Error al obtener perfil', 'error');
+                        }
+                    } catch (error) {
+                        this.showMessage('Error de conexión con el servidor', 'error');
+                        console.error('Error:', error);
+                    }
+                },
+
+                async getAdminRoute() {
+                    try {
+                        const response = await fetch(`${this.apiUrl}/users/admin`, {
+                            headers: {
+                                'Authorization': `Bearer ${this.token}`
+                            }
+                        });
+
+                        const data = await response.json();
+                        this.protectedResponse = data;
+
+                        if (response.ok) {
+                            this.showMessage('Acceso admin autorizado', 'success');
+                        } else {
+                            this.showMessage(data.error || 'No tienes permisos de administrador', 'error');
+                        }
+                    } catch (error) {
+                        this.showMessage('Error de conexión con el servidor', 'error');
+                        console.error('Error:', error);
+                    }
+                },
+
+                logout() {
+                    this.token = '';
+                    this.user = null;
+                    this.protectedResponse = null;
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    this.showMessage('Sesión cerrada', 'info');
+                    this.activeTab = 'login';
+                },
+
+                clearForm(formType) {
+                    if (formType === 'register') {
+                        this.registerForm = {
+                            email: '',
+                            password: '',
+                            role: 'user'
+                        };
+                        this.registerResponse = null;
+                    } else if (formType === 'login') {
+                        this.loginForm = {
+                            email: '',
+                            password: ''
+                        };
+                        this.loginResponse = null;
+                    }
+                },
+
+                showMessage(msg, type) {
+                    this.message = msg;
+                    this.messageType = type;
+                    setTimeout(() => {
+                        this.message = '';
+                    }, 5000);
+                }
+            },
+            mounted() {
+                if (this.token) {
+                    this.activeTab = 'protected';
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
