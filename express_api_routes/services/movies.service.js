@@ -8,7 +8,7 @@ let movies = [];
 // Buscar películas por nombre (búsqueda parcial)
 export const search = (name) => {
   return movies.filter(movie => 
-    movie.name.toLowerCase().includes(name.toLowerCase())
+    movie.name.toLowerCase().includes(name.toLowerCase()),
   );
 };
 

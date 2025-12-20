@@ -3,6 +3,7 @@ import express from 'express';
 const app = express();
 const PORT=3000
 
+
 app.get('/', (req, res) => {
    res.send('¡Hola mundo!');
   // Simula consulta lenta a DB, sustituir linea anterior por:

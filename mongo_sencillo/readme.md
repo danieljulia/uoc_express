@@ -1,7 +1,7 @@
 #Ejemplo de conexión a MongoDB con NodeJS y ExpressJS
 
 
-- Requirimientos:
+- Requerimientos:
 
 
 Es necesario tener instalado MongoDB en el equipo.

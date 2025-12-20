@@ -8,3 +8,7 @@ PUT api/productos/:id
 DELETE api/productos/:id
 
 Utilizar alguna extensión de navegador para probar las diferentes operaciones de la api.
+
+Ejecutar con 
+
+node index.js

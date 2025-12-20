@@ -16,6 +16,7 @@ app.use((req, res, next) => {
 // Endpoints (Rutas) CRUD
 // se almacenan en un array en la memoria del servidor
 const movies = [];
+let nextId = 1; // Contador para IDs únicos
 
 // GET - obtener todas las películas
 app.get('/api/movies', (req, res) => {
@@ -24,22 +25,40 @@ app.get('/api/movies', (req, res) => {
 
 // POST - crear una película
 app.post('/api/movies', (req, res) => {
-  const movie = req.body;
+  const movie = {
+    id: nextId++, // Asigna ID único y luego incrementa
+    ...req.body
+  };
   movies.push(movie);
   res.status(201).json(movie);
 });
 
-// PUT - actualizar una película por índice
+// PUT - actualizar una película por ID
 app.put('/api/movies/:id', (req, res) => {
-  const id = req.params.id;
-  movies[id] = req.body;
-  res.json(movies[id]);
+  const id = parseInt(req.params.id);
+  const index = movies.findIndex(m => m.id === id);
+  
+  if (index === -1) {
+    return res.status(404).json({ error: 'Película no encontrada' });
+  }
+  
+  movies[index] = {
+    id, // Mantener el mismo ID
+    ...req.body
+  };
+  res.json(movies[index]);
 });
 
-// DELETE - eliminar una película por índice
+// DELETE - eliminar una película por ID
 app.delete('/api/movies/:id', (req, res) => {
-  const id = req.params.id;
-  const eliminado = movies.splice(id, 1);
+  const id = parseInt(req.params.id);
+  const index = movies.findIndex(m => m.id === id);
+  
+  if (index === -1) {
+    return res.status(404).json({ error: 'Película no encontrada' });
+  }
+  
+  const eliminado = movies.splice(index, 1);
   res.json(eliminado[0]);
 });
 
