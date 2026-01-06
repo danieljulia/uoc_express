@@ -15,6 +15,7 @@ El parámetro `q` es obligatorio y se valida en el controlador.
 ```
 express_api_routes/
 ├── index.js                       # Servidor principal
+├── .env                          # Variables de entorno
 ├── routes/
 │   └── movies.routes.js          # Definición de rutas
 ├── controllers/
@@ -24,6 +25,18 @@ express_api_routes/
 ├── eslint.config.js              # Configuración de ESLint
 └── package.json
 ```
+
+## Variables de Entorno
+
+El proyecto utiliza **dotenv** para gestionar variables de entorno. Crea un archivo `.env` en la raíz del proyecto:
+
+```bash
+PORT=3000
+```
+
+### Variables disponibles
+
+- `PORT`: Puerto en el que se ejecuta el servidor (por defecto: 3000)
 
 ## ESLint
 
