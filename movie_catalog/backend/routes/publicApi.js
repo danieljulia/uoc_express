@@ -12,9 +12,14 @@ router.get('/movies', async (req, res) => {
       title,
       type,
       releaseYear,
+      year, // Alias para releaseYear
       genre,
-      sortBy = 'createdAt',
-      sortOrder = 'desc'
+      originalLanguage,
+      language, // RF_7: soporte para language
+      sortBy,
+      sortOrder,
+      sort, // RF_7: alias para sortBy
+      order // RF_7: alias para sortOrder
     } = req.query;
 
     const query = { published: true }; // Solo obras publicadas
@@ -25,15 +30,26 @@ router.get('/movies', async (req, res) => {
     if (type) {
       query.type = type;
     }
-    if (releaseYear) {
-      query.releaseYear = parseInt(releaseYear);
+    // Aceptar tanto releaseYear como year
+    const yearValue = releaseYear || year;
+    if (yearValue) {
+      query.releaseYear = parseInt(yearValue);
     }
     if (genre) {
       query.genres = genre;
     }
+    // RF_7: Aceptar tanto originalLanguage como language
+    const languageValue = originalLanguage || language;
+    if (languageValue) {
+      query.originalLanguage = { $regex: languageValue, $options: 'i' };
+    }
+
+    // RF_7: Aceptar tanto sortBy/sortOrder como sort/order
+    const sortField = sortBy || sort || 'createdAt';
+    const sortDirection = sortOrder || order || 'desc';
 
     const sortOptions = {};
-    sortOptions[sortBy] = sortOrder === 'asc' ? 1 : -1;
+    sortOptions[sortField] = sortDirection === 'asc' ? 1 : -1;
 
     const movies = await Movie.find(query)
       .populate('genres', 'name')

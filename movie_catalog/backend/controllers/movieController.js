@@ -14,8 +14,10 @@ export const getMovies = async (req, res) => {
       genre,
       originalLanguage,
       language, // Alias para originalLanguage
-      sortBy = 'createdAt',
-      sortOrder = 'desc',
+      sortBy,
+      sortOrder,
+      sort, // Alias para sortBy (RF_7)
+      order, // Alias para sortOrder (RF_7)
       published = true
     } = req.query;
 
@@ -51,8 +53,12 @@ export const getMovies = async (req, res) => {
       query.originalLanguage = { $regex: languageValue, $options: 'i' };
     }
 
+    // Aceptar tanto sortBy/sortOrder como sort/order (RF_7)
+    const sortField = sortBy || sort || 'createdAt';
+    const sortDirection = sortOrder || order || 'desc';
+
     const sortOptions = {};
-    sortOptions[sortBy] = sortOrder === 'asc' ? 1 : -1;
+    sortOptions[sortField] = sortDirection === 'asc' ? 1 : -1;
 
     const movies = await Movie.find(query)
       .populate('genres', 'name')
@@ -287,12 +293,35 @@ export const getSimilarMovies = async (req, res) => {
 // Obtener películas del usuario
 export const getUserMovies = async (req, res) => {
   try {
-    const userId = req.user._id;
-    const movies = await Movie.find({ createdBy: userId })
-      .populate('genres', 'name')
-      .sort({ createdAt: -1 });
+    const {
+      page = 1,
+      limit = 10,
+      published
+    } = req.query;
 
-    res.json(movies);
+    const userId = req.user._id;
+    const query = { createdBy: userId };
+
+    // Filtro por estado de publicación (RF_10)
+    if (published !== undefined) {
+      query.published = published === 'true';
+    }
+
+    const movies = await Movie.find(query)
+      .populate('genres', 'name')
+      .sort({ createdAt: -1 })
+      .limit(limit * 1)
+      .skip((page - 1) * limit)
+      .exec();
+
+    const total = await Movie.countDocuments(query);
+
+    res.json({
+      movies,
+      totalPages: Math.ceil(total / limit),
+      currentPage: parseInt(page),
+      total
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

@@ -181,6 +181,7 @@ Query Parameters para GET /api/movies:
 
 - `GET /api/users/me` - Obtener usuario actual (requiere autenticación)
 - `GET /api/users/me/movies` - Obtener mis aportaciones (requiere autenticación)
+  - Query Parameters: `page`, `limit`, `published` (true/false)
 - `GET /api/users/contributors` - Listar usuarios contribuidores (público)
 - `GET /api/users` - Listar usuarios (requiere admin)
 - `GET /api/users/:id` - Obtener usuario por ID (requiere admin)
@@ -188,7 +189,10 @@ Query Parameters para GET /api/movies:
 ### API Pública
 
 - `GET /api/public/movies` - Listar películas públicas (sin autenticación)
+  - Query Parameters: `page`, `limit`, `title`, `type`, `year`/`releaseYear`, `genre`, `language`/`originalLanguage`, `sort`/`sortBy`, `order`/`sortOrder`
 - `GET /api/public/movies/:id` - Obtener película pública por ID (sin autenticación)
+
+**Nota**: La ruta `/api/movies` también funciona como API pública cuando se accede sin autenticación (solo muestra obras publicadas).
 
 Para más detalles sobre los endpoints, consulta `ENDPOINTS.md`.
 

@@ -30,9 +30,10 @@
 
 ### GET /api/users/me/movies
 - **Header**: `Authorization: Bearer <token>`
-- **Query**: `page`, `limit`, `published`
+- **Query**: `page` (default: 1), `limit` (default: 10), `published` (true/false, opcional)
 - **Auth**: Sí
-- **Rol**: User
+- **Rol**: User, Admin
+- **Respuesta**: `{ movies: [], totalPages: number, currentPage: number, total: number }`
 - **Status**: ✅ Implementado
 
 ### GET /api/users/contributors
@@ -167,6 +168,29 @@
 - **Auth**: No
 - **Rol**: Público
 - **Status**: ✅ Implementado
+
+## API Pública (RF_7)
+
+### GET /api/public/movies
+- **Query**: `page`, `limit`, `title`, `type`, `year`/`releaseYear`, `genre`, `language`/`originalLanguage`, `sort`/`sortBy`, `order`/`sortOrder`
+- **Auth**: No
+- **Rol**: Público
+- **Notas**:
+  - Solo devuelve obras publicadas (`published: true`)
+  - Soporta paginación, filtros básicos y ordenación
+  - `sort` es alias de `sortBy` (RF_7)
+  - `order` es alias de `sortOrder` (RF_7)
+  - `language` es alias de `originalLanguage` (RF_7)
+- **Status**: ✅ Implementado
+
+### GET /api/public/movies/:id
+- **Params**: `id`
+- **Auth**: No
+- **Rol**: Público
+- **Notas**: Solo devuelve obras publicadas
+- **Status**: ✅ Implementado
+
+**Nota**: La ruta `/api/movies` también funciona como API pública cuando se accede sin autenticación (solo muestra obras publicadas y soporta los mismos parámetros).
 
 ## Notas de Implementación
 
