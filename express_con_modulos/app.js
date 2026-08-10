@@ -6,4 +6,5 @@ app.use(express.json());
 
 app.use('/api/users', usersRoutes);
 
+
 export default app;

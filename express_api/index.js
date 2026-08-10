@@ -23,6 +23,13 @@ app.get('/api/movies', (req, res) => {
   res.json(movies);
 });
 
+/* comando curl para probarlo:
+curl -X GET http://localhost:3000/api/movies \
+  -H "Content-Type: application/json"
+
+  */
+
+
 // POST - crear una película
 app.post('/api/movies', (req, res) => {
   const movie = {

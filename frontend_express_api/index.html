@@ -52,10 +52,23 @@
       <button @click="addMovie">Add</button>
     </div>
 
+    <div>
+      <input
+        type="text"
+        v-model="searchQuery"
+        @keyup.enter="searchMovies"
+        placeholder="Search movies..."
+      >
+      <button @click="searchMovies">Search</button>
+      <button @click="clearSearch">Clear</button>
+    </div>
+
+    <p v-if="searchError" style="color: red;">{{ searchError }}</p>
+
     <ul>
       <li v-for="(movie, index) in movies" :key="index">
         {{ movie.name }}
-        <button @click="deleteMovie(index)">Delete</button>
+        <button @click="deleteMovie(movie.id, index)">Delete</button>
       </li>
     </ul>
   </div>
@@ -71,6 +84,8 @@
         return {
           movies: [],
           newMovieName: '',
+          searchQuery: '',
+          searchError: '',
           API_URL: 'http://localhost:3000/api/movies'
         }
       },
@@ -80,23 +95,44 @@
           this.movies = await response.json();
         },
 
+        async searchMovies() {
+          if (!this.searchQuery.trim()) {
+            await this.fetchMovies();
+            this.searchError = '';
+            return;
+          }
+          const response = await fetch(`${this.API_URL}/search?q=${encodeURIComponent(this.searchQuery)}`);
+          if (!response.ok) {
+            this.searchError = 'La búsqueda no existe en esta API.';
+            return;
+          }
+          this.movies = await response.json();
+          this.searchError = '';
+        },
+
+        async clearSearch() {
+          this.searchQuery = '';
+          this.searchError = '';
+          await this.fetchMovies();
+        },
+
         async addMovie() {
           if (!this.newMovieName.trim()) return;
 
-          const response = await fetch(this.API_URL, {
+          await fetch(this.API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name: this.newMovieName })
           });
 
-          const movie = await response.json();
-          this.movies.push(movie);
           this.newMovieName = '';
+          await this.fetchMovies();
         },
 
-        async deleteMovie(index) {
-          await fetch(`${this.API_URL}/${index}`, { method: 'DELETE' });
-          this.movies.splice(index, 1);
+        async deleteMovie(id, index) {
+          const movieId = id ?? index;
+          await fetch(`${this.API_URL}/${movieId}`, { method: 'DELETE' });
+          await this.fetchMovies();
         }
       },
 

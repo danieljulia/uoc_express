@@ -6,7 +6,9 @@ const PORT=3000
 
 app.get('/', (req, res) => {
    res.send('¡Hola mundo!');
-  // Simula consulta lenta a DB, sustituir linea anterior por:
+
+  // Simula consulta lenta a DB
+  // para probarlo sustituir linea anterior por:
   /*
   setTimeout(() => {
     res.send('¡Hola cliente!');
