@@ -5,7 +5,7 @@ import {
   getMovieById,
   updateMovie,
   deleteMovie
-} from "../controllers/movieController.js";
+} from "../controllers/MovieController.js";
 
 const router = express.Router();
 
